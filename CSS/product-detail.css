@@ -1,0 +1,312 @@
+/* ===== PRODUCT-DETAIL.HTML - DETALLE DEL PRODUCTO ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-pink: #FF6B9D;
+    --secondary-pink: #FFC2D1;
+    --accent-purple: #C9A0DC;
+    --soft-lavender: #E8D5F2;
+    --cream: #FFF5F7;
+    --white: #FFFFFF;
+    --dark-text: #2D2D2D;
+    --light-text: #6B6B6B;
+    --gradient-main: linear-gradient(135deg, #FF6B9D 0%, #C9A0DC 100%);
+    --shadow-soft: 0 10px 30px rgba(255, 107, 157, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark-text);
+    line-height: 1.6;
+    background-color: var(--cream);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: var(--white);
+    padding: 20px 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark-text);
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-main);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary-pink);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ===== PRODUCT DETAIL SECTION ===== */
+.product-detail {
+    padding: 100px 0;
+    min-height: 70vh;
+}
+
+.product-detail .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.product-detail .product-img {
+    width: 100%;
+    height: 600px;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    position: sticky;
+    top: 100px;
+}
+
+.product-detail .product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-detail .product-info {
+    background: var(--white);
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.product-detail .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--dark-text);
+}
+
+.product-category {
+    display: inline-block;
+    padding: 8px 20px;
+    background: var(--gradient-soft);
+    color: var(--primary-pink);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.product-detail .product-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-pink);
+    margin-bottom: 30px;
+}
+
+.product-description {
+    margin-bottom: 30px;
+}
+
+.product-description p {
+    color: var(--light-text);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.product-rating {
+    margin-bottom: 35px;
+    font-size: 1.3rem;
+    color: #FFD700;
+}
+
+.product-rating i {
+    margin-right: 5px;
+}
+
+.product-detail .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 18px;
+    background: var(--gradient-main);
+    color: var(--white);
+    text-decoration: none;
+    text-align: center;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.product-detail .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 107, 157, 0.25);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: linear-gradient(135deg, #2D2D2D 0%, #1a1a1a 100%);
+    color: var(--white);
+    padding: 80px 0 30px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.footer-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section li {
+    margin-bottom: 12px;
+}
+
+.footer-section a {
+    color: #b3b3b3;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: var(--primary-pink);
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: var(--gradient-main);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #808080;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 968px) {
+    .product-detail .container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .product-detail .product-img {
+        position: relative;
+        top: 0;
+        height: 450px;
+    }
+    
+    .product-detail .product-info {
+        padding: 35px;
+    }
+    
+    .product-detail .product-name {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-detail .product-info {
+        padding: 25px;
+    }
+    
+    .product-detail .product-name {
+        font-size: 1.7rem;
+    }
+    
+    .product-detail .product-price {
+        font-size: 2rem;
+    }
+}
